@@ -1,0 +1,27 @@
+<igx-data-chart name="Chart" #chart [dataSource]="ganttItems">
+    <igx-category-y-axis name="yAxis" #yAxis label="task" isInverted="true" gap="0.7">
+    </igx-category-y-axis>
+
+    <igx-numeric-x-axis name="xAxis" #xAxis [minimumValue]="0" [interval]="1" [formatLabel]="formatXAxisAsDate">
+    </igx-numeric-x-axis>
+
+    <igx-range-bar-series name="Schedule" #rangeSeries [dataSource]="ganttItems" [xAxis]="xAxis" [yAxis]="yAxis"
+        [lowMemberPath]="'start'" [highMemberPath]="'end'" [showDefaultTooltip]="false"
+        [isCustomCategoryStyleAllowed]="true" [tooltipTemplate]="valueTooltip"
+        (assigningCategoryStyle)="onAssigningCategoryStyle($event)">
+    </igx-range-bar-series>
+
+    <igx-callout-layer name="DurationLabels" [dataSource]="ganttItems" xMemberPath="center" yMemberPath="yPosition"
+        keyMemberPath="task" labelMemberPath="durationLabel" targetSeriesName="Schedule" calloutTextColor="white"
+        calloutBackground="transparent" calloutLeaderBrush="transparent" allowedPositions="Top"
+        [calloutBadgeVisible]="false" [mouseOverEnabled]="false">
+    </igx-callout-layer>
+</igx-data-chart>
+
+<ng-template let-series="series" let-item="item" #valueTooltip>
+    <div>
+        <label [style.color]="item.color" style="font-weight: bold;">{{item.task}} <br /></label>
+        <label> 開始: {{offsetToDate(item.start)}}<br /></label>
+        <label> 終了: {{offsetToDate(item.end)}}<br /></label>
+    </div>
+</ng-template>
